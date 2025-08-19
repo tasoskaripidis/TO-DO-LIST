@@ -1,0 +1,20 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base HTML */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: inherit;
+}

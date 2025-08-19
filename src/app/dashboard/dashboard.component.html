@@ -1,0 +1,96 @@
+<div class="list-dashboard">
+  <div class="container">
+    <h1>to do list</h1>
+    <button (click)="clearBtn()" class="clearBtn">clear list</button>
+    <header>
+      <nav>
+        <ul class="filters">
+          <li><button (click)="allTasks()">all tasks</button></li>
+          <li><button (click)="todo()">to do</button></li>
+          <li><button (click)="complete()">complete</button></li>
+        </ul>
+      </nav>
+    </header>
+    <!-- message -->
+    <main class="list">
+      @if(theList.length<=0){
+      <div class="message">
+        <h2>your list is empty..!</h2>
+      </div>
+      }
+
+      <!-- show the list of the items -->
+      <div>
+        @if(defaultList){
+        <ul>
+          @for (item of theList; track $index; let i = $index) {
+          <li>
+            <div
+              [style.textDecoration]="item.check === true ? 'line-through' : ''"
+            >
+              <input type="checkbox" [(ngModel)]="item.check" />
+
+              @if(!(edit && editIndex === i)){
+              {{ item.element }}
+              } @if(edit && editIndex ===i){
+              <input
+                class="editField"
+                type="text"
+                placeholder="edit"
+                maxlength="17"
+                [(ngModel)]="item.element"
+              />
+              }
+            </div>
+
+            <div class="listBtns">
+              <button
+                class="removeBtn"
+                (click)="removeBtn(i)"
+                title="removeBtn"
+              >
+                <i class="fa-solid fa-trash"></i>
+              </button>
+              <button class="removeBtn" (click)="editBtn(i)" title="editBtn">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+            </div>
+          </li>
+          }
+        </ul>
+        } @if(!defaultList){
+        <ul>
+          @for (item of filterList; track $index; let i = $index) {
+          <li class="listItem">
+            <div
+              [style.textDecoration]="item.check === true ? 'line-through' : ''"
+            >
+              <input type="checkbox" [(ngModel)]="item.check" />
+              {{ item.element }}
+            </div>
+
+            <div>
+              <button class="removeBtn" (click)="removeBtn2(i)">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </li>
+          }
+        </ul>
+        }
+      </div>
+    </main>
+    <footer>
+      <app-add-in-list (receive)="receiveValue($event)"></app-add-in-list>
+      <div>
+        <ul>
+          @if(Message || noMessage){ @if(Message){
+          <li style="color: green">you add an item</li>
+          }@else if(noMessage) {
+          <li style="color: red">you delete an item</li>
+          } }
+        </ul>
+      </div>
+    </footer>
+  </div>
+</div>
